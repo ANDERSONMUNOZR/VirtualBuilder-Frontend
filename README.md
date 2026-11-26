@@ -56,8 +56,11 @@ Luego abrir <http://localhost:8080>.
 
 ## Estructura
 ```
-index.html            Portada
+index.html            Portada con escena 3D
 constructor.html      Espacio de construcción 3D
-css/                  Tema visual y estilos del constructor
+gestos.html           Guía de gestos
+css/                  Tema visual, pantalla de carga, portada, constructor y páginas informativas
+js/loader.js          Pantalla de carga
+js/home/              Portada (escena 3D de fondo y animaciones)
 js/constructor/       Lógica del constructor (mundo, historial, escena 3D, herramientas, interfaz)
 ```

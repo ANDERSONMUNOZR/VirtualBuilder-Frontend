@@ -1,27 +1,30 @@
 <!doctype html>
-<html lang="es" data-bs-theme="dark">
+<html lang="es" data-bs-theme="dark" data-loader="intro" data-loader-text="Iniciando">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VirtualBuilder · Construye tus ideas con las manos</title>
   <meta name="description" content="Laboratorio educativo de construcción con bloques 3D controlado con gestos de las manos.">
+
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;800&display=swap">
   <link rel="stylesheet" href="css/theme.css">
-  <style>
-    /* Página de inicio provisional: el Integrante 1 la convertirá en la portada completa. */
-    .vb-hero { min-height: calc(100vh - 64px); display: flex; align-items: center; }
-    .vb-hero h1 { font-family: var(--vb-font-display); font-weight: 800; }
-    .vb-hero h1 span { color: var(--vb-accent); text-shadow: var(--vb-glow); }
-    .vb-cta { background: var(--vb-accent); color: var(--vb-bg); border: 0; box-shadow: var(--vb-glow); font-weight: 600; }
-    .vb-cta:hover { background: #63f0de; color: var(--vb-bg); }
-  </style>
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/home.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- Pantalla de carga: va en el head y sin "defer" para mostrarse antes que la página -->
+  <script src="js/loader.js"></script>
 </head>
-<body>
-  <nav class="navbar navbar-expand-md vb-navbar px-3" aria-label="Navegación principal">
+<body class="vb-home">
+  <nav class="navbar navbar-expand-md vb-navbar vb-navbar-overlay fixed-top px-3 px-lg-4" aria-label="Navegación principal">
     <a class="navbar-brand vb-brand" href="index.html"><i class="bi bi-box"></i> Virtual<span>Builder</span></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
             aria-controls="main-nav" aria-expanded="false" aria-label="Mostrar menú">
@@ -36,18 +39,133 @@
     </div>
   </nav>
 
-  <main class="container vb-hero">
-    <div class="py-5">
-      <p class="vb-muted text-uppercase small fw-semibold mb-2">Laboratorio educativo de construcción</p>
-      <h1 class="display-4 mb-3">Construye tus ideas <span>con las manos</span></h1>
-      <p class="lead vb-muted mb-4" style="max-width: 560px">
-        Crea estructuras 3D bloque a bloque usando gestos frente a la cámara o el mouse,
-        y explora formas, posiciones y tamaños de manera intuitiva.
-      </p>
-      <a href="constructor.html" class="btn btn-lg vb-cta"><i class="bi bi-play-fill"></i> Empezar a construir</a>
+  <!-- Portada: escena 3D de bloques detrás del título -->
+  <header class="vb-hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="vb-hero-shade" aria-hidden="true"></div>
+
+    <div class="vb-hero-content container text-center">
+      <p class="vb-label vb-hero-in" style="--d: 0">Laboratorio educativo de construcción</p>
+      <h1 class="vb-hero-title vb-hero-in" style="--d: 1">VirtualBuilder</h1>
+      <p class="vb-hero-tagline vb-hero-in" style="--d: 2">Construye tus ideas con las manos</p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap vb-hero-in" style="--d: 3">
+        <a class="vb-btn" href="constructor.html">Empezar a construir <i class="bi bi-arrow-right"></i></a>
+        <a class="vb-btn vb-btn-ghost" href="gestos.html">Ver los gestos</a>
+      </div>
     </div>
+
+    <a class="vb-scroll" href="#acerca" aria-label="Ir a la sección Acerca del proyecto"><span></span></a>
+  </header>
+
+  <main>
+    <!-- Acerca del proyecto -->
+    <section id="acerca" class="vb-section">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5 vb-reveal">
+            <p class="vb-label mb-3">— Acerca de VirtualBuilder</p>
+            <h2 class="vb-statement">Aprender geometría y diseño 3D construyendo, bloque a bloque.</h2>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-4">
+              <div class="col-sm-6 vb-reveal">
+                <article class="vb-feature">
+                  <span class="vb-feature-num">01</span>
+                  <h3>Constructor 3D</h3>
+                  <p>Coloca, pinta y elimina bloques en una cuadrícula tridimensional, con deshacer y estadísticas en vivo.</p>
+                  <span class="vb-tag vb-tag-live">Disponible</span>
+                </article>
+              </div>
+              <div class="col-sm-6 vb-reveal">
+                <article class="vb-feature">
+                  <span class="vb-feature-num">02</span>
+                  <h3>Control con gestos</h3>
+                  <p>La cámara y MediaPipe reconocen tus manos: apunta, junta los dedos y construye sin tocar el mouse.</p>
+                  <span class="vb-tag">En desarrollo</span>
+                </article>
+              </div>
+              <div class="col-sm-6 vb-reveal">
+                <article class="vb-feature">
+                  <span class="vb-feature-num">03</span>
+                  <h3>Retos guiados</h3>
+                  <p>Construye muros, pirámides y anillos con medidas exactas y comprueba tu resultado al instante.</p>
+                  <span class="vb-tag">En desarrollo</span>
+                </article>
+              </div>
+              <div class="col-sm-6 vb-reveal">
+                <article class="vb-feature">
+                  <span class="vb-feature-num">04</span>
+                  <h3>Mis proyectos</h3>
+                  <p>Guarda tus construcciones en el navegador y continúa donde te quedaste.</p>
+                  <span class="vb-tag">En desarrollo</span>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="vb-section vb-section-line">
+      <div class="container">
+        <p class="vb-label mb-5 vb-reveal">— Cómo funciona</p>
+        <div class="row g-5">
+          <div class="col-md-4 vb-reveal">
+            <div class="vb-step">
+              <span class="vb-step-num">01</span>
+              <h3>Cámara</h3>
+              <p>Tu cámara web capta el movimiento de tus manos. El video nunca sale de tu navegador.</p>
+            </div>
+          </div>
+          <div class="col-md-4 vb-reveal">
+            <div class="vb-step">
+              <span class="vb-step-num">02</span>
+              <h3>MediaPipe</h3>
+              <p>Detecta 21 puntos de cada mano y reconoce el gesto que estás haciendo.</p>
+            </div>
+          </div>
+          <div class="col-md-4 vb-reveal">
+            <div class="vb-step">
+              <span class="vb-step-num">03</span>
+              <h3>Bloques</h3>
+              <p>Cada gesto se convierte en una acción: colocar, borrar, girar o estirar una forma.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expansión Minecraft -->
+    <section class="vb-section vb-section-line vb-dlc text-center">
+      <div class="container vb-reveal">
+        <p class="vb-label mb-3">Expansión</p>
+        <h2 class="vb-dlc-title">VirtualBuilder <span>×</span> Minecraft</h2>
+        <p class="vb-dlc-text">
+          Cada bloque que colocas o quitas aparece al instante en un mundo de Minecraft Java Edition.
+          Y si lo rompes dentro del juego, desaparece en la web.
+        </p>
+        <span class="vb-tag">En desarrollo</span>
+      </div>
+    </section>
   </main>
 
+  <footer class="vb-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-4">
+      <div>
+        <a class="vb-brand text-decoration-none" href="index.html"><i class="bi bi-box"></i> Virtual<span>Builder</span></a>
+        <p class="vb-muted small mt-2 mb-0">Proyecto integrador · Lenguaje de Programación Frontend · 2026</p>
+        <p class="vb-muted small mb-0">Instituto Superior Tecnológico Liceo Cristiano</p>
+      </div>
+      <ul class="vb-team list-unstyled mb-0">
+        <li>Michael España</li>
+        <li>Jaime Gaybor</li>
+        <li>Anderson Muñoz</li>
+      </ul>
+    </div>
+  </footer>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/home/main.js"></script>
 </body>
 </html>

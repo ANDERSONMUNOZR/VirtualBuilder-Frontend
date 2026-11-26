@@ -4,12 +4,13 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { WORLD_SIZE } from './grid.js';
 
+// Paleta monocromática (estilo cinematográfico): negro, grises y blanco.
 const COLORS = {
-  background: 0x0b0d17,
-  ground: 0x141832,
-  gridMain: 0x3ee6d0,
-  gridLine: 0x2a3160,
-  volume: 0x9b7bff,
+  background: 0x050505,
+  ground: 0x0c0c0d,
+  gridMain: 0x6a6a66,
+  gridLine: 0x222224,
+  volume: 0xffffff,
 };
 
 export function createStage(container) {
@@ -37,7 +38,7 @@ export function createStage(container) {
   controls.update();
 
   // Luces
-  scene.add(new THREE.HemisphereLight(0xc8d6ff, 0x1a1530, 1.1));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x151515, 1.1));
   const sun = new THREE.DirectionalLight(0xffffff, 1.7);
   sun.position.set(18, 40, 14);
   sun.castShadow = true;
@@ -65,7 +66,7 @@ export function createStage(container) {
   // Contorno del volumen construible (será la "zona autorizada" del DLC de Minecraft)
   const volume = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.BoxGeometry(WORLD_SIZE.x, WORLD_SIZE.y, WORLD_SIZE.z)),
-    new THREE.LineBasicMaterial({ color: COLORS.volume, transparent: true, opacity: 0.18 }),
+    new THREE.LineBasicMaterial({ color: COLORS.volume, transparent: true, opacity: 0.07 }),
   );
   volume.position.y = WORLD_SIZE.y / 2;
   scene.add(volume);

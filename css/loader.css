@@ -1,0 +1,131 @@
+/* Pantalla de carga: un cubo que se arma bloque por bloque + nombre del proyecto + porcentaje. */
+
+/* Mientras carga, se oculta el contenido para que no "parpadee" detrás de la pantalla de carga */
+html.vb-is-loading body > *:not(.vb-loader) {
+  visibility: hidden;
+}
+html.vb-is-loading body {
+  overflow: hidden;
+}
+
+.vb-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background: var(--vb-bg, #050505);
+  color: var(--vb-text, #f2f1ec);
+  transition: opacity 0.8s ease, visibility 0s linear 0.8s;
+}
+
+.vb-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+}
+.vb-loader.is-done .vb-loader-cube {
+  transform: scale(1.25);
+  opacity: 0;
+}
+
+/* --- Cubo isométrico de 27 bloques --- */
+.vb-loader-cube {
+  width: clamp(96px, 14vw, 140px);
+  height: auto;
+  overflow: visible;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s;
+}
+
+.vb-vox {
+  opacity: 0;
+  transform: translateY(-16px);
+  animation: vb-vox-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(var(--i) * var(--vb-step, 55ms));
+}
+.vb-vox .top { fill: #f2f1ec; }
+.vb-vox .left { fill: #9a9993; }
+.vb-vox .right { fill: #55544f; }
+.vb-vox polygon {
+  stroke: #050505;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+@keyframes vb-vox-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Nombre letra por letra --- */
+.vb-loader-word {
+  font-family: var(--vb-font-display, sans-serif);
+  font-weight: 300;
+  font-size: clamp(0.95rem, 2.4vw, 1.25rem);
+  letter-spacing: 0.6em;
+  margin-right: -0.6em; /* compensa el espacio de la última letra para centrar */
+  white-space: nowrap;
+}
+.vb-loader-word span {
+  display: inline-block;
+  opacity: 0;
+  animation: vb-letter-in 0.6s ease forwards;
+  animation-delay: calc(300ms + var(--i) * 60ms);
+}
+@keyframes vb-letter-in {
+  from { opacity: 0; filter: blur(6px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+/* --- Estado, porcentaje y barra --- */
+.vb-loader-meta {
+  display: flex;
+  justify-content: space-between;
+  width: min(260px, 70vw);
+  font-family: var(--vb-font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vb-muted, #8b8a85);
+}
+.vb-loader-bar {
+  width: min(260px, 70vw);
+  height: 1px;
+  margin-top: -1.4rem;
+  background: rgba(255, 255, 255, 0.12);
+}
+.vb-loader-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--vb-text, #f2f1ec);
+}
+
+.vb-loader-skip {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--vb-muted, #8b8a85);
+  font-family: var(--vb-font-mono, monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.2s, border-color 0.2s;
+}
+.vb-loader-skip:hover {
+  color: var(--vb-text, #f2f1ec);
+  border-color: var(--vb-text, #f2f1ec);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-vox,
+  .vb-loader-word span {
+    animation-duration: 0.01ms;
+    animation-delay: 0ms;
+  }
+}

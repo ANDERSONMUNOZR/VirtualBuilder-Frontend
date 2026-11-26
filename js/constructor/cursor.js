@@ -1,14 +1,14 @@
 // Cubo "fantasma" que muestra dónde va a actuar la herramienta.
-// Su color depende de la herramienta: cian = colocar, rojo = borrar, violeta = pintar, amarillo = cuentagotas.
+// Su color depende de la herramienta: blanco = colocar, rojo = borrar, gris = pintar, ámbar = cuentagotas.
 
 import * as THREE from 'three';
 import { cellCenter } from './grid.js';
 
 const TOOL_COLORS = {
-  place: 0x3ee6d0,
-  erase: 0xff5d6c,
-  paint: 0x9b7bff,
-  pick: 0xffd166,
+  place: 0xffffff,
+  erase: 0xff5a52,
+  paint: 0xa8a8a2,
+  pick: 0xffc96b,
 };
 
 export class BlockCursor {

@@ -1,0 +1,228 @@
+/* Portada de VirtualBuilder — estilo cinematográfico. */
+
+/* ---------- Navegación transparente que se oscurece al bajar ---------- */
+.vb-navbar-overlay {
+  background: transparent;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+  transition: background 0.4s, border-color 0.4s;
+}
+.vb-navbar-overlay.is-scrolled {
+  background: rgba(5, 5, 5, 0.85);
+  border-bottom-color: var(--vb-border);
+  backdrop-filter: blur(10px);
+}
+
+/* ---------- Portada ---------- */
+.vb-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Viñeta: oscurece los bordes y la parte baja para que el texto se lea sobre la escena 3D */
+.vb-hero-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(5, 5, 5, 0.1) 0%, rgba(5, 5, 5, 0.55) 55%, rgba(5, 5, 5, 0.95) 100%),
+    linear-gradient(to bottom, rgba(5, 5, 5, 0.55) 0%, transparent 25%, transparent 70%, var(--vb-bg) 100%);
+}
+
+.vb-hero-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 4rem;
+}
+
+.vb-hero-title {
+  font-family: var(--vb-font-display);
+  font-weight: 600;
+  font-size: clamp(3rem, 10vw, 8rem);
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  margin: 1.2rem 0 1.4rem;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.6);
+}
+
+.vb-hero-tagline {
+  font-family: var(--vb-font-mono);
+  font-size: clamp(0.68rem, 1.5vw, 0.85rem);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--vb-text);
+  opacity: 0.8;
+  margin-bottom: 2.8rem;
+}
+
+/* Entrada escalonada del texto cuando termina la pantalla de carga */
+.vb-hero-in {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(0.25s + var(--d) * 0.15s);
+}
+.vb-ready .vb-hero-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Indicador para bajar */
+.vb-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  width: 1px;
+  height: 48px;
+  overflow: hidden;
+  background: var(--vb-border);
+  z-index: 1;
+}
+.vb-scroll span {
+  position: absolute;
+  inset: 0;
+  background: var(--vb-text);
+  animation: vb-scroll-line 2.2s ease-in-out infinite;
+}
+@keyframes vb-scroll-line {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+
+/* ---------- Secciones ---------- */
+.vb-section {
+  padding: clamp(4.5rem, 10vw, 8rem) 0;
+}
+.vb-section-line {
+  border-top: 1px solid var(--vb-border);
+}
+
+.vb-statement {
+  font-family: var(--vb-font-display);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.vb-feature {
+  height: 100%;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--vb-border-strong);
+  transition: border-color 0.3s;
+}
+.vb-feature:hover {
+  border-top-color: var(--vb-text);
+}
+.vb-feature-num,
+.vb-step-num {
+  display: block;
+  font-family: var(--vb-font-mono);
+  font-size: 0.75rem;
+  color: var(--vb-muted);
+  margin-bottom: 0.9rem;
+}
+.vb-feature h3,
+.vb-step h3 {
+  font-family: var(--vb-font-display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+.vb-feature p,
+.vb-step p {
+  color: var(--vb-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.vb-step-num {
+  font-family: var(--vb-font-display);
+  font-weight: 300;
+  font-size: 3.2rem;
+  line-height: 1;
+  color: var(--vb-border-strong);
+}
+
+.vb-tag {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--vb-border-strong);
+  border-radius: 999px;
+  font-family: var(--vb-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--vb-muted);
+}
+.vb-tag-live {
+  color: var(--vb-text);
+  border-color: var(--vb-text);
+}
+
+/* ---------- Expansión Minecraft ---------- */
+.vb-dlc-title {
+  font-family: var(--vb-font-display);
+  font-weight: 600;
+  font-size: clamp(2.3rem, 6.5vw, 5rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+.vb-dlc-title span {
+  font-weight: 300;
+  color: var(--vb-muted);
+}
+.vb-dlc-text {
+  max-width: 560px;
+  margin: 0 auto 1.8rem;
+  color: var(--vb-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* ---------- Pie de página ---------- */
+.vb-footer {
+  padding: 3rem 0;
+  border-top: 1px solid var(--vb-border);
+}
+.vb-team li {
+  font-family: var(--vb-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--vb-muted);
+  line-height: 2;
+}
+
+/* ---------- Aparición al hacer scroll (solo si JavaScript está activo) ---------- */
+.js-reveal .vb-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.js-reveal .vb-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-hero-in,
+  .js-reveal .vb-reveal {
+    transform: none;
+    transition: opacity 0.3s;
+  }
+  .vb-scroll span { animation: none; }
+}

@@ -40,3 +40,11 @@ initHud({ world, history, editor, mouse, toast });
 
 // Acceso desde la consola del navegador para depurar y hacer pruebas.
 window.VirtualBuilder = { stage, world, history, editor, voxels, mouse };
+
+// El mundo 3D ya se dibujó: se puede cerrar la pantalla de carga.
+let firstFrame = true;
+stage.onFrame(() => {
+  if (!firstFrame) return;
+  firstFrame = false;
+  window.VBLoader?.done();
+});
