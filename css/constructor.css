@@ -245,6 +245,78 @@ body.vb-app {
   border: 1px solid var(--vb-border-strong);
 }
 
+/* ---------- Guardar y Mis creaciones (localStorage) ---------- */
+.vb-save-row {
+  display: grid;
+  /* lado a lado si caben; si el panel es angosto, uno debajo del otro */
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.vb-save-row .vb-btn,
+.vb-creation .vb-btn,
+.vb-modal .vb-btn {
+  justify-content: center;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.82rem;
+}
+.vb-save-row .vb-btn { white-space: nowrap; }
+.vb-save-row .vb-btn:disabled { opacity: 0.4; pointer-events: none; }
+.vb-modal .form-control {
+  background: var(--vb-bg-2);
+  border-color: var(--vb-border-strong);
+  color: var(--vb-text);
+}
+.vb-modal .form-control:focus {
+  border-color: var(--vb-text);
+  box-shadow: none;
+}
+.vb-creations {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+.vb-creation {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--vb-border);
+  border-radius: var(--vb-radius);
+  overflow: hidden;
+  background: var(--vb-bg-2);
+  transition: border-color 0.2s;
+}
+.vb-creation:hover { border-color: var(--vb-border-strong); }
+.vb-creation-thumb {
+  aspect-ratio: 240 / 150;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: var(--vb-muted);
+  font-size: 1.6rem;
+}
+.vb-creation-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.vb-creation-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px 6px;
+  min-width: 0;
+}
+.vb-creation-body strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vb-creation-actions {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px 12px;
+  margin-top: auto;
+}
+.vb-creation-actions .vb-btn { flex: 1; }
+.vb-creations-empty {
+  text-align: center;
+  color: var(--vb-muted);
+  padding: 28px 0 12px;
+}
+.vb-creations-empty .bi { font-size: 2rem; }
+
 /* ---------- Pantallas medianas y pequeñas ---------- */
 @media (max-width: 1199.98px) {
   .vb-layout { grid-template-columns: 240px minmax(0, 1fr) 220px; }

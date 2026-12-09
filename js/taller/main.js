@@ -23,6 +23,8 @@ import { HandTracker } from '../gestures/handTracker.js';
 import { HandOverlay } from '../gestures/handOverlay.js';
 import { MinecraftLink, bindLinkButton } from '../minecraft/minecraftLink.js';
 import { voxelizeShapes } from '../minecraft/voxelize.js';
+import { CreationStore } from '../storage/creations.js';
+import { initCreations } from '../storage/creationsUI.js';
 
 const stage = createWorkshopStage(document.getElementById('viewport'));
 const workshop = new Workshop();
@@ -226,9 +228,40 @@ minecraft.addEventListener('done', ({ detail }) => {
 });
 syncSendButton();
 
+// ---------- Guardar y abrir creaciones (localStorage) ----------
+const creations = new CreationStore('taller');
+initCreations({
+  store: creations,
+  noun: 'figuras',
+  saveButton: $('btn-save'),
+  openButton: $('btn-open'),
+  watch: workshop,
+  isEmpty: () => workshop.count === 0,
+  // Se guardan las figuras sin su id ni su "candado" de reto: al abrirlas reciben ids nuevos.
+  getData: () => workshop.all().map(({ id, locked, ...shape }) => shape),
+  loadData(shapes) {
+    challenge.exit(); // abrir una creación termina el reto en curso
+    const valid = shapes.filter((shape) => SHAPES[shape?.type]);
+    // Todo entra como UN solo paso: un Ctrl+Z devuelve lo que había antes.
+    const changes = workshop.all().map((s) => ({ id: s.id, shape: null }));
+    for (const shape of valid) changes.push({ id: workshop.createId(), shape });
+    workshop.apply(changes);
+    editor.select(null);
+    return valid.length;
+  },
+  summarize: () => {
+    const shapes = workshop.all();
+    const volume = shapes.reduce((sum, s) => sum + volumeOf(s), 0);
+    return `${shapes.length} ${shapes.length === 1 ? 'figura' : 'figuras'} · ${fmt(volume)} u³`;
+  },
+  stage,
+  toast,
+});
+
 // Acceso desde la consola del navegador para depurar y hacer pruebas.
 window.VirtualBuilderTaller = {
   stage, workshop, history, editor, renderer, mouse, gestures, tracker, carousel, setGesturesUI, challenge, game, minecraft,
+  creations,
 };
 
 // Primer fotograma dibujado: se cierra la pantalla de carga.

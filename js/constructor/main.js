@@ -18,6 +18,9 @@ import { initLibrary } from './library.js';
 import { initHud } from './hud.js';
 import { MinecraftLink, bindLinkButton } from '../minecraft/minecraftLink.js';
 import { syncConstructor } from '../minecraft/constructorSync.js';
+import { BLOCKS } from './materials.js';
+import { CreationStore } from '../storage/creations.js';
+import { initCreations } from '../storage/creationsUI.js';
 
 const stage = createStage(document.getElementById('viewport'));
 const world = new World();
@@ -45,8 +48,41 @@ const minecraft = new MinecraftLink({ client: 'constructor' });
 bindLinkButton(document.getElementById('btn-minecraft'), minecraft, { toast });
 syncConstructor({ world, link: minecraft, toast });
 
+// ---------- Guardar y abrir construcciones (localStorage) ----------
+const knownBlocks = new Set(BLOCKS.map((block) => block.id));
+const creations = new CreationStore('bloques');
+initCreations({
+  store: creations,
+  noun: 'bloques',
+  saveButton: document.getElementById('btn-save'),
+  openButton: document.getElementById('btn-open'),
+  watch: world,
+  isEmpty: () => world.count === 0,
+  // Cada bloque se guarda como [x, y, z, material]: es más corto que un objeto (ocupa menos espacio).
+  getData() {
+    const blocks = [];
+    world.forEach((x, y, z, block) => blocks.push([x, y, z, block]));
+    return blocks;
+  },
+  loadData(blocks) {
+    // Un solo cambio: quitar lo que sobra y poner lo guardado (así un Ctrl+Z lo deshace todo junto).
+    const target = new Map();
+    for (const [x, y, z, block] of blocks) {
+      if (knownBlocks.has(block) && world.inBounds(x, y, z)) target.set(`${x},${y},${z}`, { x, y, z, block });
+    }
+    const changes = [];
+    world.forEach((x, y, z) => { if (!target.has(`${x},${y},${z}`)) changes.push({ x, y, z, block: null }); });
+    changes.push(...target.values());
+    world.apply(changes);
+    return target.size;
+  },
+  summarize: () => `${world.count} ${world.count === 1 ? 'bloque' : 'bloques'}`,
+  stage,
+  toast,
+});
+
 // Acceso desde la consola del navegador para depurar y hacer pruebas.
-window.VirtualBuilder = { stage, world, history, editor, voxels, mouse, minecraft };
+window.VirtualBuilder = { stage, world, history, editor, voxels, mouse, minecraft, creations };
 
 // El mundo 3D ya se dibujó: se puede cerrar la pantalla de carga.
 let firstFrame = true;
