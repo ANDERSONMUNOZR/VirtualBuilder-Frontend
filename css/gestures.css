@@ -1,0 +1,252 @@
+/* Control gestual: manos dibujadas sobre la pantalla, vista de la cámara, menú de figuras y papelera.
+   Distribución pensada para la mano: el menú y la papelera están a media altura, a los lados,
+   porque llegar a la parte baja de la pantalla obliga a bajar la mano y sacarla de la cámara. */
+
+.vb-hand-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* el dibujo no bloquea los clics del mouse */
+  z-index: 1500;
+}
+
+/* ---------- Cámara (abajo a la derecha, solo informativa) ---------- */
+.vb-cam {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 170px;
+  overflow: hidden;
+  background: var(--vb-panel-solid);
+  border: 1px solid var(--vb-border-strong);
+  border-radius: var(--vb-radius);
+  z-index: 2;
+}
+.vb-cam video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transform: scaleX(-1); /* efecto espejo */
+  opacity: 0.85;
+  background: #000;
+}
+.vb-cam-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px 3px;
+  font-family: var(--vb-font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.vb-cam-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vb-muted);
+  flex: none;
+}
+.vb-cam-dot.is-live { background: #46a758; }
+.vb-cam-dot.is-error { background: var(--vb-coral); }
+.vb-cam-debug {
+  padding: 0 10px 3px;
+  font-family: var(--vb-font-mono);
+  font-size: 0.6rem;
+  color: var(--vb-muted);
+}
+.vb-cam-help {
+  padding: 0 10px 7px;
+  font-size: 0.64rem;
+  color: var(--vb-muted);
+}
+.vb-cam-help summary {
+  cursor: pointer;
+  font-family: var(--vb-font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.vb-cam-help ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  line-height: 1.55;
+}
+
+/* ---------- Pantalla amplia: se ocultan menú y paneles; el tablero ocupa toda la ventana ---------- */
+body.vb-focus { overflow: hidden; }
+body.vb-focus .vb-navbar,
+body.vb-focus .vb-layout > aside { display: none !important; }
+body.vb-focus .vb-layout {
+  grid-template-columns: 1fr !important;
+  padding: 0;
+  height: 100vh;
+}
+body.vb-focus .vb-stage {
+  order: 0;
+  height: 100vh;
+  border: 0;
+  border-radius: 0;
+}
+
+.vb-focus-info {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  max-width: 260px;
+  padding: 8px 12px;
+  background: var(--vb-panel);
+  border: 1px solid var(--vb-border);
+  border-radius: var(--vb-radius);
+  font-family: var(--vb-font-mono);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  z-index: 2;
+}
+.vb-focus-info strong {
+  display: block;
+  font-family: var(--vb-font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* En pantalla amplia los avisos salen arriba al centro (abajo a la derecha tapaban la cámara) */
+body.vb-focus .toast-container {
+  top: 56px !important;
+  bottom: auto !important;
+  right: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%);
+}
+
+/* Con los gestos activos se oculta la ayuda del mouse */
+.vb-stage.gestures-on .vb-help { display: none; }
+
+/* ---------- Menú de figuras: botón pequeño en la esquina superior izquierda que se despliega ----------
+   Cerrado casi no ocupa espacio, así la mano puede moverse por el tablero sin tocarlo sin querer. */
+.vb-carousel {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  z-index: 2;
+}
+.vb-menu-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--vb-border-strong);
+  border-radius: 14px;
+  background: var(--vb-panel);
+  color: var(--vb-text);
+  font-size: 0.8rem;
+  outline: none !important;
+  backdrop-filter: blur(10px);
+}
+.vb-menu-toggle svg { width: 26px; height: 26px; }
+.vb-menu-toggle i { font-size: 1rem; padding: 0 4px; }
+.vb-menu-toggle.vb-hand-hover { background: var(--vb-text); color: var(--vb-bg); }
+
+.vb-menu-panel {
+  display: none;
+  padding: 10px;
+  background: var(--vb-panel);
+  border: 1px solid var(--vb-border);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+}
+.vb-carousel.is-open .vb-menu-panel,
+.vb-carousel.is-choosing .vb-menu-panel { display: block; }
+
+.vb-carousel-track {
+  display: grid;
+  grid-template-columns: repeat(4, 52px);
+  gap: 8px;
+}
+.vb-carousel-item {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 12px;
+  border: 1px solid var(--vb-border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--vb-muted);
+  outline: none !important; /* sin borde exterior: chocaba con los botones vecinos */
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.vb-carousel-item svg { width: 100%; height: 100%; }
+.vb-carousel-item:hover { color: var(--vb-text); }
+.vb-carousel-item.is-current { border-color: var(--vb-border-strong); color: var(--vb-text); }
+.vb-carousel-label {
+  margin-top: 8px;
+  font-family: var(--vb-font-mono);
+  font-size: 0.62rem;
+  line-height: 1.45;
+  color: var(--vb-muted);
+}
+.vb-carousel-label strong {
+  font-family: var(--vb-font-display);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--vb-text);
+  margin-right: 6px;
+}
+
+/* ---------- Papelera: solo aparece mientras se tiene una figura agarrada con la mano ---------- */
+.vb-trash {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100px;
+  height: 100px;
+  border: 1px solid var(--vb-text);
+  border-radius: 18px;
+  background: var(--vb-panel);
+  color: var(--vb-text);
+  font-size: 0.66rem;
+  text-align: center;
+  z-index: 2;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.vb-trash.is-active { display: flex; }
+.vb-trash i { font-size: 1.5rem; }
+.vb-trash.is-hot {
+  border-color: var(--vb-coral);
+  background: rgba(255, 90, 82, 0.15);
+  color: var(--vb-coral);
+}
+
+/* Elemento que la mano está apuntando */
+.vb-hand-hover {
+  outline: 2px solid var(--vb-text) !important;
+  outline-offset: 2px;
+}
+/* Botón del menú bajo la mano: se ilumina por dentro (el arco del cursor muestra cuánto falta) */
+.vb-carousel-item.vb-hand-hover {
+  color: var(--vb-bg);
+  background: var(--vb-text);
+  border-color: var(--vb-text);
+}
+
+@media (max-width: 991.98px) {
+  .vb-cam { width: 120px; }
+  .vb-cam-help, .vb-cam-debug { display: none; }
+  .vb-carousel-track { grid-template-columns: repeat(4, 44px); }
+  .vb-carousel-item { width: 44px; height: 44px; padding: 9px; }
+  .vb-trash { width: 84px; height: 84px; }
+}
