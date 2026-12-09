@@ -1,10 +1,11 @@
-# VirtualBuilder — laboratorio educativo de construcción con bloques
+# VirtualBuilder — laboratorio educativo de construcción
 
 > Construye tus ideas con las manos.
 
-Aplicación web para crear, editar y guardar estructuras 3D hechas de bloques individuales, usando gestos de las
-manos reconocidos con **MediaPipe** o controles con el mouse. Incluye una expansión (**DLC**) que sincroniza la
-construcción con un mundo de **Minecraft Java Edition** en tiempo real.
+Aplicación web para armar objetos 3D con **figuras geométricas** (y con bloques), usando el mouse o **gestos de las
+manos** reconocidos con **MediaPipe**. Cada figura muestra sus medidas y su volumen con la fórmula, hay **retos
+guiados** y un **modo juego** donde lo que armaste se convierte en un jefe. Incluye una expansión (**DLC**) que lleva
+las construcciones a un mundo de **Minecraft Java Edition** en tiempo real.
 
 Proyecto integrador — Lenguaje de Programación Frontend · Tecnología Superior en Desarrollo de Software ·
 Instituto Superior Tecnológico Liceo Cristiano · 2026.
@@ -17,50 +18,79 @@ Instituto Superior Tecnológico Liceo Cristiano · 2026.
 | Anderson Javier Muñoz Rivera | JavaScript, constructor 3D, MediaPipe, guardado y pruebas |
 
 ## Tecnologías
-- **HTML5, CSS3, Bootstrap 5 y JavaScript puro** (sin frameworks).
-- **Three.js** (librería de gráficos 3D) cargada desde CDN.
-- **MediaPipe Hands** para el reconocimiento de manos *(en desarrollo)*.
-- **localStorage** para guardar proyectos *(en desarrollo)*.
-- DLC: **Java + PaperMC** para Minecraft Java Edition *(en desarrollo)*.
+- **HTML5, CSS3, Bootstrap 5 y JavaScript puro** (módulos ES, sin frameworks).
+- **Three.js 0.160** (gráficos 3D) desde CDN.
+- **MediaPipe Tasks Vision** (Hand Landmarker): 21 puntos por mano; el modelo está en `models/`.
+- **localStorage** para guardar y abrir creaciones.
+- DLC: plugin en **Java 17** para un servidor **Paper 1.20.1**, conectado a la web con un **WebSocket** escrito a mano.
 
-## Funcionalidades
-- [x] Biblioteca de bloques con categorías, buscador y equivalencia en Minecraft.
-- [x] Colocar bloques con el mouse sobre una cuadrícula 3D de 32 × 32 × 32.
-- [x] Editar, reemplazar (pintar), copiar material y eliminar bloques; deshacer y rehacer.
-- [x] Estadísticas en vivo: cantidad de bloques, tamaño y bloques por material.
-- [ ] Guardar y recuperar proyectos con localStorage.
-- [ ] Control con gestos de las manos (MediaPipe).
-- [ ] Herramientas de forma: línea, muro, anillo, caja, esfera y pirámide.
-- [ ] Retos guiados de construcción con progreso.
-- [ ] DLC Minecraft: sincronización en tiempo real.
+## Funcionalidades del formulario
+| # | Funcionalidad | Dónde está |
+|---|---|---|
+| 1 | Biblioteca de figuras / bloques y materiales | Panel izquierdo del Taller (8 figuras, 10 colores) y del modo Bloques (con buscador) |
+| 2 | Colocar con el mouse | Elegir figura y clic en el tablero o en la cara de otra figura (se alinea como en Minecraft) |
+| 3 | Editar, reemplazar, eliminar y deshacer | Medidas, giro, color, duplicar, borrar, pintar; `Ctrl + Z` / `Ctrl + Y` |
+| 4 | Guardar y recuperar con localStorage | Botones **Guardar** (`Ctrl + S`) y **Mis creaciones** del panel derecho |
+| 5 | Retos guiados con progreso | Camión, casa y cohete: cada pieza encaja sola en su molde; barra de progreso |
+| 6 | Gestos con MediaPipe | Botón **Gestos** del Taller: elegir, agarrar, mover, profundidad, estirar, girar el tablero, borrar |
+
+**Extras**
+- Medidas y volumen de cada figura con su fórmula (por ejemplo `V = π · r² · h`).
+- Modo juego "Construye y destruye": al completar un reto, el objeto es un **jefe** con ataques propios
+  (el camión embiste, la casa salta y el cohete dispara y se lanza contra la nave). Se juega con la mano, el teclado o el mouse.
+- **DLC Minecraft**: en el modo Bloques, cada bloque aparece al instante en Minecraft y al revés; en el Taller,
+  el botón **Enviar** convierte las figuras en bloques.
 
 ## Cómo ejecutarlo
-La cámara del navegador solo funciona en `localhost` o en `https`, por eso se usa un servidor local
-(Python viene incluido en la mayoría de equipos):
+La cámara del navegador solo funciona en `localhost` o en `https`, por eso se usa un servidor local con Python:
 
 ```bash
-python -m http.server 8080
+python servidor.py
 ```
+Luego abrir <http://localhost:8080> en **Chrome**. (`servidor.py` evita que el navegador mezcle archivos viejos
+guardados en caché y solo acepta conexiones de la misma computadora.)
 
-Luego abrir <http://localhost:8080>.
+**DLC Minecraft:** necesita Minecraft Java 1.20.1 y un servidor Paper 1.20.1 con el plugin. Los pasos están en
+[`dlc-minecraft/README.md`](dlc-minecraft/README.md).
 
-## Controles del constructor
-| Acción | Mouse / teclado |
+## Controles
+**Taller (mouse y teclado)**
+| Acción | Control |
 |---|---|
-| Usar herramienta | Clic izquierdo |
-| Borrar | Clic derecho |
-| Girar / mover cámara | Arrastrar / arrastrar con clic derecho |
-| Zoom | Rueda del mouse |
-| Herramientas | `B` colocar · `E` borrar · `P` pintar · `I` copiar material |
-| Deshacer / rehacer | `Ctrl + Z` / `Ctrl + Y` |
+| Colocar figura | Elegirla a la izquierda y clic en el tablero o en otra figura (`Esc` para terminar) |
+| Mover / subir y bajar | Arrastrar / rueda o `Shift` mientras arrastras (también `RePág` / `AvPág`) |
+| Girar la vista / zoom | Arrastrar el espacio vacío / rueda |
+| Duplicar / borrar | `Ctrl + D` / `Supr` |
+| Imán a la cuadrícula / pegar a caras | `G` / `H` |
+| Pantalla amplia | `F` |
+
+**Modo Bloques:** clic izquierdo usa la herramienta, clic derecho borra; `B` colocar · `E` borrar · `P` pintar ·
+`I` copiar material.
+
+**Gestos:** ver la página [Guía de gestos](gestos.html).
 
 ## Estructura
 ```
-index.html            Portada con escena 3D
-constructor.html      Espacio de construcción 3D
-gestos.html           Guía de gestos
-css/                  Tema visual, pantalla de carga, portada, constructor y páginas informativas
-js/loader.js          Pantalla de carga
-js/home/              Portada (escena 3D de fondo y animaciones)
-js/constructor/       Lógica del constructor (mundo, historial, escena 3D, herramientas, interfaz)
+index.html              Portada con escena 3D
+taller.html             Taller de figuras (página principal de trabajo)
+constructor.html        Modo Bloques (base del DLC)
+gestos.html             Guía de gestos
+servidor.py             Servidor local (sin caché)
+css/                    Tema, pantalla de carga, portada, editor, taller, gestos y páginas informativas
+models/                 Modelo de MediaPipe para detectar manos
+js/loader.js            Pantalla de carga
+js/home/                Portada (escena 3D y animaciones)
+js/taller/              Taller: figuras y fórmulas, modelo de datos, historial, escena, mouse, gestos, retos,
+                        juego y jefes
+js/constructor/         Modo Bloques: mundo, historial, escena 3D, herramientas e interfaz
+js/gestures/            MediaPipe: cámara, análisis de gestos (pinza, puño, filtro de temblor) y dibujo de las manos
+js/storage/             Guardar y abrir creaciones (localStorage)
+js/minecraft/           Conexión con Minecraft, sincronización y conversión de figuras a bloques
+dlc-minecraft/          Plugin de Minecraft en Java (WebSocket, zona de construcción, comandos /vb)
 ```
+
+## Cómo está organizado el código
+Cada página tiene un **modelo de datos** (`Workshop` en el Taller, `World` en el modo Bloques) que avisa con un
+evento `change` cada vez que algo cambia. De ese único aviso dependen el dibujo 3D, el historial de deshacer, las
+estadísticas y la sincronización con Minecraft. Por eso el mouse, los gestos y Minecraft pueden modificar la misma
+creación sin conocerse entre ellos.
