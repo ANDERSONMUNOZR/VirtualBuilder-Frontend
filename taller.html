@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark" data-loader="manual" data-loader-text="Preparando el taller">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taller de figuras · VirtualBuilder</title>
+  <meta name="description" content="Arma objetos con figuras geométricas 3D y aprende sus medidas y volúmenes.">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/constructor.css">
+  <link rel="stylesheet" href="css/taller.css">
+  <link rel="stylesheet" href="css/gestures.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="js/loader.js"></script>
+</head>
+<body class="vb-app">
+  <nav class="navbar navbar-expand-md vb-navbar px-3" aria-label="Navegación principal">
+    <a class="navbar-brand vb-brand" href="index.html"><i class="bi bi-box"></i> Virtual<span>Builder</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
+            aria-controls="main-nav" aria-expanded="false" aria-label="Mostrar menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="main-nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="taller.html">Taller</a></li>
+        <li class="nav-item"><a class="nav-link" href="constructor.html">Bloques</a></li>
+        <li class="nav-item"><a class="nav-link" href="gestos.html">Guía de gestos</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="vb-layout">
+    <!-- Biblioteca de figuras -->
+    <aside class="vb-panel" aria-labelledby="figures-title">
+      <h2 id="figures-title" class="vb-panel-title"><i class="bi bi-hexagon"></i> Figuras</h2>
+      <div id="shape-library" class="vb-shape-grid"></div>
+
+      <h2 class="vb-panel-title mt-4"><i class="bi bi-palette"></i> Color</h2>
+      <div id="color-palette" class="vb-color-grid" role="radiogroup" aria-label="Color"></div>
+
+      <h2 class="vb-panel-title mt-4"><i class="bi bi-flag"></i> Retos</h2>
+      <p class="vb-muted small mb-2">Arma el objeto encajando cada pieza en su molde. Luego, ¡destrúyelo en el modo juego!</p>
+      <div id="challenge-list" class="vb-challenge-list"></div>
+
+      <h2 class="vb-panel-title mt-4"><i class="bi bi-lightbulb"></i> Ejemplos</h2>
+      <button type="button" id="btn-example-truck" class="vb-btn vb-btn-ghost vb-btn-sm w-100">
+        <i class="bi bi-truck"></i> Ver camión armado
+      </button>
+    </aside>
+
+    <!-- Espacio de trabajo 3D -->
+    <section class="vb-stage" aria-label="Espacio de trabajo 3D">
+      <div id="viewport"></div>
+
+      <div class="vb-toolbar" role="toolbar" aria-label="Acciones">
+        <button type="button" id="btn-duplicate" class="vb-tool" title="Duplicar (Ctrl+D)" disabled>
+          <i class="bi bi-copy"></i><span>Duplicar</span>
+        </button>
+        <button type="button" id="btn-delete" class="vb-tool" title="Borrar (Supr)" disabled>
+          <i class="bi bi-trash3"></i><span>Borrar</span>
+        </button>
+        <span class="vb-toolbar-sep" aria-hidden="true"></span>
+        <button type="button" id="btn-undo" class="vb-tool vb-tool-icon" title="Deshacer (Ctrl+Z)" aria-label="Deshacer" disabled>
+          <i class="bi bi-arrow-counterclockwise"></i>
+        </button>
+        <button type="button" id="btn-redo" class="vb-tool vb-tool-icon" title="Rehacer (Ctrl+Y)" aria-label="Rehacer" disabled>
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+        <span class="vb-toolbar-sep" aria-hidden="true"></span>
+        <button type="button" id="btn-snap" class="vb-tool active" aria-pressed="true" title="Imán: ajusta a la cuadrícula (G)">
+          <i class="bi bi-magnet"></i><span>Imán</span>
+        </button>
+        <button type="button" id="btn-stack" class="vb-tool active" aria-pressed="true"
+                title="Pegar a caras: al apuntar a una figura, la otra se pega a esa cara, alineada, como en Minecraft (H)">
+          <i class="bi bi-bricks"></i><span>Pegar</span>
+        </button>
+        <span class="vb-toolbar-sep" aria-hidden="true"></span>
+        <button type="button" id="btn-gestures" class="vb-tool" aria-pressed="false" title="Controlar con las manos (cámara + MediaPipe)">
+          <i class="bi bi-hand-index-thumb"></i><span>Gestos</span>
+        </button>
+        <button type="button" id="btn-focus" class="vb-tool vb-tool-icon" aria-pressed="false"
+                title="Pantalla amplia: ocultar o mostrar los paneles (F)" aria-label="Ocultar o mostrar los paneles">
+          <i class="bi bi-arrows-fullscreen"></i>
+        </button>
+        <span class="vb-toolbar-sep" aria-hidden="true"></span>
+        <button type="button" id="btn-play" class="vb-tool" title="Modo juego: destruye tu creación" disabled>
+          <i class="bi bi-joystick"></i><span>Jugar</span>
+        </button>
+        <span class="vb-toolbar-sep" aria-hidden="true"></span>
+        <button type="button" id="btn-minecraft" class="vb-tool vb-mc" data-mc="off" aria-pressed="false"
+                title="Conectar con Minecraft (DLC)">
+          <span class="vb-mc-dot" aria-hidden="true"></span><span class="vb-mc-label">Minecraft</span>
+        </button>
+        <button type="button" id="btn-mc-send" class="vb-tool" hidden
+                title="Construir tus figuras en Minecraft (se convierten en bloques)">
+          <i class="bi bi-send"></i><span>Enviar</span>
+        </button>
+      </div>
+
+      <!-- Reto en curso: progreso y acceso al modo juego -->
+      <div class="vb-challenge" id="challenge-hud" hidden>
+        <div class="vb-challenge-head">
+          <span class="vb-label">Reto</span>
+          <strong id="challenge-title"></strong>
+          <span id="challenge-count" class="vb-challenge-count"></span>
+          <button type="button" id="challenge-exit" class="vb-challenge-close" data-hand-dwell
+                  title="Salir del reto" aria-label="Salir del reto"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="vb-challenge-progress"><span id="challenge-bar"></span></div>
+        <button type="button" id="challenge-play" class="vb-btn vb-btn-sm w-100" data-hand-dwell hidden>
+          <i class="bi bi-joystick"></i> Modo juego: ¡destrúyelo!
+        </button>
+      </div>
+
+      <!-- Modo juego -->
+      <div class="vb-game" id="game-hud" hidden>
+        <div class="vb-game-bar">
+          <span>Puntos <strong id="game-score">0</strong></span>
+          <span id="game-lives" class="vb-game-lives" aria-label="Vidas"></span>
+          <span>Figuras <strong id="game-left">0</strong></span>
+          <span class="vb-muted">Récord <strong id="game-best">0</strong></span>
+          <button type="button" id="game-exit" class="vb-btn vb-btn-ghost vb-btn-sm" data-hand-dwell>Salir</button>
+        </div>
+        <div class="vb-boss" id="game-boss" hidden>
+          <div class="vb-boss-head">
+            <span class="vb-label">Jefe</span>
+            <strong id="game-boss-name"></strong>
+            <span class="vb-label" id="game-boss-phase">Fase 1</span>
+          </div>
+          <div class="vb-boss-bar"><span id="game-boss-bar"></span></div>
+        </div>
+        <div class="vb-game-message" id="game-message"></div>
+        <p class="vb-game-help">✋ Mano a los lados: mover · ✊ Cerrar la mano: disparar · ⌨️ ← → y Espacio · 🖱️ mover y clic</p>
+        <div id="game-popups"></div>
+      </div>
+
+      <!-- Figura "en la mano" (como en Minecraft): se coloca con clic donde se apunte -->
+      <div class="vb-place-hint" id="place-hint" hidden>
+        <i class="bi bi-box"></i> Colocando <strong id="place-hint-name"></strong>
+        · clic en el tablero o en la cara de una figura · <kbd>Esc</kbd> para terminar
+      </div>
+
+      <!-- En pantalla amplia: datos de la figura seleccionada (los paneles están ocultos) -->
+      <div class="vb-focus-info" id="focus-info" hidden></div>
+
+      <!-- Control gestual: vista de la cámara y estado del reconocimiento -->
+      <div class="vb-cam" id="cam-panel" hidden>
+        <video id="cam-video" muted playsinline aria-label="Vista de la cámara"></video>
+        <div class="vb-cam-status">
+          <span class="vb-cam-dot" id="cam-dot"></span>
+          <span id="cam-status">Iniciando…</span>
+        </div>
+        <div class="vb-cam-debug" id="cam-debug" title="Datos para calibrar los gestos"></div>
+        <details class="vb-cam-help">
+          <summary>Ver gestos</summary>
+          <ul>
+            <li>✋ Mano quieta sobre "Figuras": abrir el menú</li>
+            <li>🤏 Pinza sobre una figura: agarrar y mover</li>
+            <li>🧲 En un reto, acércala a su hueco: encaja sola</li>
+            <li>↕️ Acerca o aleja la mano: profundidad</li>
+            <li>✊ Puño y mueve: girar el tablero</li>
+            <li>🤏🤏 Dos pinzas: estirar</li>
+            <li>🗑️ Suelta en la papelera: borrar</li>
+          </ul>
+        </details>
+      </div>
+
+      <!-- Carrusel de figuras para los gestos (✌️ deslizar para cambiar, 🤏 para colocar) -->
+      <div class="vb-carousel" id="shape-carousel" hidden></div>
+
+      <!-- Papelera: soltar aquí una figura agarrada con la mano la borra -->
+      <div class="vb-trash" id="trash-zone" hidden>
+        <i class="bi bi-trash3"></i>
+        <span>Suelta aquí para borrar</span>
+      </div>
+
+      <div class="vb-empty-hint" id="empty-hint">
+        <i class="bi bi-hexagon"></i>
+        <p>Elige una figura de la izquierda para empezar</p>
+      </div>
+
+      <div class="vb-help">
+        <span><kbd>Arrastrar figura</kbd> mover y pegar a caras</span>
+        <span><kbd>Rueda</kbd> o <kbd>Shift</kbd> al arrastrar: subir/bajar</span>
+        <span><kbd>Arrastrar vacío</kbd> girar vista</span>
+        <span><kbd>Rueda</kbd> zoom</span>
+      </div>
+    </section>
+
+    <!-- Inspector: medidas, fórmula y giros de la figura seleccionada -->
+    <aside class="vb-panel" aria-label="Detalles de la figura">
+      <section id="inspector-empty">
+        <h2 class="vb-panel-title"><i class="bi bi-rulers"></i> Medidas</h2>
+        <p class="vb-muted small mb-0">Elige una figura a la izquierda y haz clic en el tablero (o en la cara de otra
+          figura) para colocarla. Selecciona una figura para ver y cambiar sus medidas, su volumen y su giro.</p>
+      </section>
+
+      <section id="inspector" hidden>
+        <h2 class="vb-panel-title"><i class="bi bi-rulers"></i> <span id="inspector-name">Figura</span></h2>
+        <div id="inspector-params"></div>
+        <div class="vb-formula" aria-live="polite">
+          <span class="vb-label">Volumen</span>
+          <code id="inspector-formula"></code>
+          <strong id="inspector-volume"></strong>
+        </div>
+
+        <h2 class="vb-panel-title mt-4"><i class="bi bi-arrow-repeat"></i> Giro</h2>
+        <div id="inspector-rotation"></div>
+
+        <h2 class="vb-panel-title mt-4"><i class="bi bi-geo-alt"></i> Posición</h2>
+        <p id="inspector-position" class="vb-position mb-2"></p>
+        <div class="vb-move-buttons">
+          <button type="button" class="vb-btn vb-btn-ghost vb-btn-sm" data-move="up" title="Subir (RePág, o rueda del mouse / Shift mientras arrastras)">
+            <i class="bi bi-arrow-up"></i> Subir
+          </button>
+          <button type="button" class="vb-btn vb-btn-ghost vb-btn-sm" data-move="down" title="Bajar (AvPág)">
+            <i class="bi bi-arrow-down"></i> Bajar
+          </button>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="vb-panel-title"><i class="bi bi-bar-chart"></i> Creación</h2>
+        <dl class="vb-stats">
+          <div><dt>Figuras</dt><dd id="stat-count">0</dd></div>
+          <div><dt>Volumen total</dt><dd id="stat-volume">0 u³</dd></div>
+        </dl>
+        <button type="button" id="btn-clear" class="btn btn-outline-danger btn-sm w-100"
+                data-bs-toggle="modal" data-bs-target="#clear-modal" disabled>
+          <i class="bi bi-trash3"></i> Limpiar todo
+        </button>
+      </section>
+
+      <section>
+        <h2 class="vb-panel-title"><i class="bi bi-keyboard"></i> Atajos</h2>
+        <ul class="vb-shortcuts">
+          <li><kbd>Flechas</kbd> mover · <kbd>RePág</kbd>/<kbd>AvPág</kbd> subir/bajar</li>
+          <li><kbd>R</kbd> girar 15° · <kbd>+</kbd>/<kbd>−</kbd> agrandar/achicar</li>
+          <li><kbd>Ctrl</kbd>+<kbd>D</kbd> duplicar · <kbd>Supr</kbd> borrar</li>
+          <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> deshacer · <kbd>Esc</kbd> soltar selección</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <div class="modal fade" id="clear-modal" tabindex="-1" aria-labelledby="clear-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content vb-modal">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="clear-modal-title">¿Limpiar el taller?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">Se quitarán todas las figuras. Podrás recuperarlas con <kbd>Ctrl</kbd> + <kbd>Z</kbd>.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btn-clear-confirm" data-bs-dismiss="modal">Sí, limpiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="vb-toast" class="toast vb-toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body" id="vb-toast-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/taller/main.js"></script>
+</body>
+</html>
