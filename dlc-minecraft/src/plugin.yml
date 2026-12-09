@@ -1,0 +1,15 @@
+name: VirtualBuilder
+version: 1.0.0
+main: virtualbuilder.VirtualBuilderPlugin
+api-version: '1.20'
+description: DLC de VirtualBuilder - conecta la web con Minecraft por WebSocket
+author: Equipo VirtualBuilder
+commands:
+  vb:
+    description: "Comandos de VirtualBuilder: zona, limpiar, estado, ir"
+    usage: "/vb <zona|limpiar|estado|ir>"
+    permission: virtualbuilder.use
+permissions:
+  virtualbuilder.use:
+    description: Usar los comandos de VirtualBuilder
+    default: true

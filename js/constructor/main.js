@@ -16,6 +16,8 @@ import { BlockCursor } from './cursor.js';
 import { MouseController } from './mouseController.js';
 import { initLibrary } from './library.js';
 import { initHud } from './hud.js';
+import { MinecraftLink, bindLinkButton } from '../minecraft/minecraftLink.js';
+import { syncConstructor } from '../minecraft/constructorSync.js';
 
 const stage = createStage(document.getElementById('viewport'));
 const world = new World();
@@ -38,8 +40,13 @@ initLibrary({
 });
 initHud({ world, history, editor, mouse, toast });
 
+// ---------- DLC Minecraft: sincronización en vivo con el mundo de Minecraft ----------
+const minecraft = new MinecraftLink({ client: 'constructor' });
+bindLinkButton(document.getElementById('btn-minecraft'), minecraft, { toast });
+syncConstructor({ world, link: minecraft, toast });
+
 // Acceso desde la consola del navegador para depurar y hacer pruebas.
-window.VirtualBuilder = { stage, world, history, editor, voxels, mouse };
+window.VirtualBuilder = { stage, world, history, editor, voxels, mouse, minecraft };
 
 // El mundo 3D ya se dibujó: se puede cerrar la pantalla de carga.
 let firstFrame = true;

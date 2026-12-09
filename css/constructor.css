@@ -258,3 +258,17 @@ body.vb-app {
   .vb-stage { order: -1; height: 62vh; min-height: 340px; }
   .vb-block-grid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
 }
+
+/* ---------- DLC Minecraft: botón de conexión con punto de estado ---------- */
+.vb-mc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vb-muted);
+  transition: background 0.2s;
+}
+.vb-mc[data-mc="connecting"] .vb-mc-dot { background: #f5c518; animation: vb-mc-pulse 1s ease-in-out infinite; }
+.vb-mc[data-mc="nozone"] .vb-mc-dot { background: #ec5b1f; }
+.vb-mc[data-mc="online"] .vb-mc-dot { background: #46a758; box-shadow: 0 0 8px rgba(70, 167, 88, 0.8); }
+.vb-mc[data-mc="online"], .vb-mc[data-mc="nozone"] { color: var(--vb-text); }
+@keyframes vb-mc-pulse { 50% { opacity: 0.3; } }

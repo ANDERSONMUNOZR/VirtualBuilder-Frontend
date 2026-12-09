@@ -94,7 +94,7 @@ export function initHud({ world, history, editor, mouse, toast }) {
   // --- Atajos de teclado ---
   const toolByKey = Object.fromEntries(Object.entries(TOOLS).map(([id, tool]) => [tool.key, id]));
   document.addEventListener('keydown', (event) => {
-    if (event.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (event.target.closest?.('input, textarea, select, [contenteditable]')) return;
     const key = event.key.toLowerCase();
     const ctrl = event.ctrlKey || event.metaKey;
 
