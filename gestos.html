@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guía de gestos · VirtualBuilder</title>
-  <meta name="description" content="Aprende los gestos de las manos para construir en VirtualBuilder.">
+  <meta name="description" content="Aprende los gestos de las manos para construir y jugar en VirtualBuilder.">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +38,8 @@
     <div class="collapse navbar-collapse" id="main-nav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
-        <li class="nav-item"><a class="nav-link" href="constructor.html">Constructor</a></li>
+        <li class="nav-item"><a class="nav-link" href="taller.html">Taller</a></li>
+        <li class="nav-item"><a class="nav-link" href="constructor.html">Bloques</a></li>
         <li class="nav-item"><a class="nav-link active" aria-current="page" href="gestos.html">Guía de gestos</a></li>
       </ul>
     </div>
@@ -49,63 +50,118 @@
     <header class="mb-5">
       <p class="vb-muted text-uppercase small fw-semibold mb-2">Guía de uso</p>
       <h1 class="vb-title display-5">Construye con <span>tus manos</span></h1>
-      <p class="lead vb-muted" style="max-width: 640px">
+      <p class="lead vb-muted" style="max-width: 680px">
         VirtualBuilder usa la cámara y MediaPipe para reconocer 21 puntos de cada mano.
-        Con estos gestos puedes construir sin tocar el mouse.
+        En el <a href="taller.html">Taller</a> pulsa el botón <strong>Gestos</strong>, acepta el permiso de la cámara
+        y controla las figuras sin tocar el mouse.
       </p>
-      <span class="badge text-bg-warning"><i class="bi bi-cone-striped"></i> El control por gestos está en desarrollo</span>
+      <span class="badge rounded-pill border text-body-secondary fw-medium"><i class="bi bi-check2-circle"></i> Disponible en el Taller de figuras</span>
     </header>
 
-    <!-- Tarjetas de gestos: grilla de Bootstrap (1 columna en celular, 2 en tablet, 3 en computadora) -->
+    <!-- Gestos del Taller: grilla de Bootstrap (1 columna en celular, 2 en tablet, 4 en computadora) -->
     <section aria-labelledby="gestures-title" class="mb-5">
-      <h2 id="gestures-title" class="h4 mb-3">Gestos disponibles</h2>
+      <h2 id="gestures-title" class="h4 mb-3">Gestos para construir</h2>
       <div class="row g-3">
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6 col-lg-3">
           <article class="vb-card p-4">
-            <div class="vb-gesture mb-3" aria-hidden="true">☝️</div>
-            <h3 class="h5">Índice apuntando</h3>
-            <p class="vb-action mb-1">Mover el cursor</p>
-            <p class="vb-muted small mb-0">La punta del dedo índice controla el cubo que marca dónde vas a construir.</p>
+            <div class="vb-gesture mb-3" aria-hidden="true">✋</div>
+            <h3 class="h5">Mano quieta</h3>
+            <p class="vb-action mb-1">Elegir una figura</p>
+            <p class="vb-muted small mb-0">Deja la mano quieta sobre el botón <strong>Figuras</strong> para abrir el menú.
+              Luego quédate quieto sobre una figura hasta que el círculo se llene: aparece en el tablero.</p>
           </article>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6 col-lg-3">
           <article class="vb-card p-4">
             <div class="vb-gesture mb-3" aria-hidden="true">🤏</div>
             <h3 class="h5">Pinza</h3>
-            <p class="vb-action mb-1">Colocar un bloque</p>
-            <p class="vb-muted small mb-0">Junta el pulgar y el índice. Al separarlos puedes volver a colocar.</p>
+            <p class="vb-action mb-1">Agarrar y mover</p>
+            <p class="vb-muted small mb-0">Junta el pulgar y el índice sobre una figura para agarrarla y muévela.
+              Separa los dedos para soltarla.</p>
           </article>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6 col-lg-3">
+          <article class="vb-card p-4">
+            <div class="vb-gesture mb-3" aria-hidden="true">↕️</div>
+            <h3 class="h5">Acercar o alejar</h3>
+            <p class="vb-action mb-1">Profundidad</p>
+            <p class="vb-muted small mb-0">Mientras agarras una figura, acerca la mano a la cámara para traerla hacia ti
+              o aléjala para llevarla al fondo.</p>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <article class="vb-card p-4">
+            <div class="vb-gesture mb-3" aria-hidden="true">🧲</div>
+            <h3 class="h5">Encajar</h3>
+            <p class="vb-action mb-1">Completar un reto</p>
+            <p class="vb-muted small mb-0">En los retos (camión, casa, cohete) acerca cada pieza a su molde
+              transparente: cuando está cerca, encaja sola.</p>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
           <article class="vb-card p-4">
             <div class="vb-gesture mb-3" aria-hidden="true">✊</div>
-            <h3 class="h5">Puño cerrado</h3>
-            <p class="vb-action mb-1">Borrar un bloque</p>
-            <p class="vb-muted small mb-0">Mantén el puño medio segundo sobre el bloque que quieres quitar.</p>
+            <h3 class="h5">Puño</h3>
+            <p class="vb-action mb-1">Girar el tablero</p>
+            <p class="vb-muted small mb-0">Cierra la mano y muévela a los lados para ver tu creación desde otro ángulo.</p>
           </article>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
-          <article class="vb-card p-4">
-            <div class="vb-gesture mb-3" aria-hidden="true">✋</div>
-            <h3 class="h5">Mano abierta</h3>
-            <p class="vb-action mb-1">Girar la cámara</p>
-            <p class="vb-muted small mb-0">Mueve la palma abierta hacia los lados para ver tu construcción desde otro ángulo.</p>
-          </article>
-        </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6 col-lg-3">
           <article class="vb-card p-4">
             <div class="vb-gesture mb-3" aria-hidden="true">🤏🤏</div>
             <h3 class="h5">Dos pinzas</h3>
-            <p class="vb-action mb-1">Estirar una forma</p>
-            <p class="vb-muted small mb-0">Con las dos manos en pinza, sepáralas para agrandar muros, anillos o cajas.</p>
+            <p class="vb-action mb-1">Estirar una figura</p>
+            <p class="vb-muted small mb-0">Haz la pinza con las dos manos sobre una figura y sepáralas para agrandarla.</p>
           </article>
         </div>
-        <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6 col-lg-3">
           <article class="vb-card p-4">
-            <div class="vb-gesture mb-3" aria-hidden="true">✌️</div>
-            <h3 class="h5">Victoria</h3>
-            <p class="vb-action mb-1">Cambiar de material</p>
-            <p class="vb-muted small mb-0">Pasa al siguiente bloque de la biblioteca sin usar el mouse.</p>
+            <div class="vb-gesture mb-3" aria-hidden="true">🗑️</div>
+            <h3 class="h5">Papelera</h3>
+            <p class="vb-action mb-1">Borrar</p>
+            <p class="vb-muted small mb-0">Mientras agarras una figura aparece la papelera: suéltala encima para borrarla.</p>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <article class="vb-card p-4">
+            <div class="vb-gesture mb-3" aria-hidden="true">⛶</div>
+            <h3 class="h5">Pantalla amplia</h3>
+            <p class="vb-action mb-1">Más espacio</p>
+            <p class="vb-muted small mb-0">Al activar los gestos se ocultan los paneles para que las manos no choquen con
+              los botones. Tecla <kbd>F</kbd> para mostrarlos otra vez.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gestos del modo juego -->
+    <section aria-labelledby="game-title" class="mb-5">
+      <h2 id="game-title" class="h4 mb-3"><i class="bi bi-joystick vb-accent"></i> Gestos para jugar</h2>
+      <p class="vb-muted" style="max-width: 680px">Al completar un reto, tu creación se convierte en un jefe:
+        el camión embiste, la casa salta y el cohete dispara y se lanza contra tu nave. ¡Esquiva las zonas rojas!</p>
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <article class="vb-card p-4">
+            <div class="vb-gesture mb-3" aria-hidden="true">✋</div>
+            <h3 class="h5">Mano a los lados</h3>
+            <p class="vb-action mb-1">Mover la nave</p>
+            <p class="vb-muted small mb-0">La nave sigue la posición de tu mano.</p>
+          </article>
+        </div>
+        <div class="col-12 col-md-4">
+          <article class="vb-card p-4">
+            <div class="vb-gesture mb-3" aria-hidden="true">✊</div>
+            <h3 class="h5">Cerrar la mano</h3>
+            <p class="vb-action mb-1">Disparar</p>
+            <p class="vb-muted small mb-0">Mientras mantienes el puño, la nave dispara ráfagas.</p>
+          </article>
+        </div>
+        <div class="col-12 col-md-4">
+          <article class="vb-card p-4">
+            <div class="vb-gesture mb-3" aria-hidden="true">👆</div>
+            <h3 class="h5">Mano quieta sobre un botón</h3>
+            <p class="vb-action mb-1">Presionarlo</p>
+            <p class="vb-muted small mb-0">Sirve para "Salir" o "Jugar otra vez" sin usar el mouse.</p>
           </article>
         </div>
       </div>
@@ -117,24 +173,27 @@
         <h2 class="h4 mb-3"><i class="bi bi-camera-video vb-accent"></i> Consejos para la cámara</h2>
         <ul class="list-group">
           <li class="list-group-item"><i class="bi bi-lightbulb text-warning"></i> Usa buena iluminación frente a ti, no detrás.</li>
-          <li class="list-group-item"><i class="bi bi-arrows-angle-expand text-info"></i> Mantén las manos a unos 40–70 cm de la cámara.</li>
-          <li class="list-group-item"><i class="bi bi-palette text-success"></i> Un fondo liso ayuda a reconocer mejor las manos.</li>
+          <li class="list-group-item"><i class="bi bi-arrows-angle-expand text-info"></i> Mantén las manos a unos 40–70 cm de la cámara, a la altura del pecho.</li>
+          <li class="list-group-item"><i class="bi bi-hourglass-split text-light"></i> Haz los gestos con calma: los movimientos muy rápidos no se cuentan.</li>
+          <li class="list-group-item"><i class="bi bi-browser-chrome text-primary"></i> Usa Chrome y entra por <code>http://localhost:8080</code> (la cámara solo funciona así).</li>
           <li class="list-group-item"><i class="bi bi-shield-lock text-danger"></i> El video se procesa en tu navegador: no se envía a ningún servidor.</li>
         </ul>
       </div>
       <div class="col-12 col-lg-6">
-        <h2 class="h4 mb-3"><i class="bi bi-mouse vb-accent"></i> También con el mouse</h2>
+        <h2 class="h4 mb-3"><i class="bi bi-mouse vb-accent"></i> También con el mouse (Taller)</h2>
         <div class="table-responsive">
           <table class="table table-sm align-middle">
             <thead>
               <tr><th scope="col">Acción</th><th scope="col">Control</th></tr>
             </thead>
             <tbody>
-              <tr><td>Colocar bloque</td><td>Clic izquierdo</td></tr>
-              <tr><td>Borrar bloque</td><td>Clic derecho</td></tr>
-              <tr><td>Girar la cámara</td><td>Arrastrar</td></tr>
+              <tr><td>Colocar figura</td><td>Elegirla a la izquierda y clic en el tablero o en otra figura</td></tr>
+              <tr><td>Mover figura</td><td>Arrastrar</td></tr>
+              <tr><td>Subir / bajar</td><td>Rueda o <kbd>Shift</kbd> mientras arrastras</td></tr>
+              <tr><td>Girar la vista</td><td>Arrastrar el espacio vacío</td></tr>
               <tr><td>Zoom</td><td>Rueda del mouse</td></tr>
               <tr><td>Deshacer / rehacer</td><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd></td></tr>
+              <tr><td>Guardar creación</td><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td></tr>
             </tbody>
           </table>
         </div>
@@ -154,7 +213,8 @@
           <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faq">
             <div class="accordion-body vb-muted">
               Es una librería de Google que detecta las manos en el video de la cámara y entrega la posición de 21 puntos
-              de cada mano (muñeca, nudillos y puntas de los dedos). VirtualBuilder usa esos puntos para reconocer los gestos.
+              de cada mano (muñeca, nudillos y puntas de los dedos). VirtualBuilder mide las distancias entre esos puntos
+              para reconocer cada gesto: por ejemplo, la pinza es cuando la punta del pulgar y la del índice están muy cerca.
             </div>
           </div>
         </div>
@@ -166,20 +226,35 @@
           </h3>
           <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faq">
             <div class="accordion-body vb-muted">
-              No. Funciona con la cámara web de cualquier laptop. Si no tienes cámara, puedes construir con el mouse.
+              No. Funciona con la cámara web de cualquier laptop. Si no tienes cámara, puedes construir y jugar con el
+              mouse y el teclado.
             </div>
           </div>
         </div>
         <div class="accordion-item">
           <h3 class="accordion-header">
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3" aria-expanded="false" aria-controls="faq-3">
-              ¿Mis construcciones se pueden ver en Minecraft?
+              ¿Dónde se guardan mis creaciones?
             </button>
           </h3>
           <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faq">
             <div class="accordion-body vb-muted">
-              Sí, con la expansión VirtualBuilder + Minecraft: cada bloque que colocas o quitas se reproduce al instante
-              en un mundo de Minecraft Java Edition.
+              En tu navegador, con <code>localStorage</code>. Pulsa <strong>Guardar</strong> para ponerle un nombre y
+              <strong>Mis creaciones</strong> para abrirla otra vez, aunque hayas cerrado Chrome.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-4" aria-expanded="false" aria-controls="faq-4">
+              ¿Mis construcciones se pueden ver en Minecraft?
+            </button>
+          </h3>
+          <div id="faq-4" class="accordion-collapse collapse" data-bs-parent="#faq">
+            <div class="accordion-body vb-muted">
+              Sí, con la expansión VirtualBuilder + Minecraft. En el modo <a href="constructor.html">Bloques</a> cada
+              bloque que colocas o quitas aparece al instante en Minecraft Java Edition 1.20.1 (y al revés). En el
+              <a href="taller.html">Taller</a>, el botón <strong>Enviar</strong> convierte tus figuras en bloques.
             </div>
           </div>
         </div>
@@ -187,7 +262,7 @@
     </section>
 
     <div class="text-center">
-      <a href="constructor.html" class="btn btn-lg btn-info"><i class="bi bi-play-fill"></i> Ir al constructor</a>
+      <a href="taller.html" class="btn btn-lg btn-info"><i class="bi bi-play-fill"></i> Ir al Taller</a>
     </div>
   </main>
 
